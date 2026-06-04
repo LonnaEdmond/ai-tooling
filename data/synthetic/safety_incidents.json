@@ -1,0 +1,21 @@
+{
+ "as_of": null,
+ "records": [
+  {
+   "incident_id": "SI-2611",
+   "job_id": "26-103",
+   "date": "2026-05-17",
+   "severity": "near_miss",
+   "description": "Reversing loader near open trench \u2014 spotter intervened.",
+   "status": "closed"
+  },
+  {
+   "incident_id": "SI-2612",
+   "job_id": "26-107",
+   "date": "2026-05-29",
+   "severity": "first_aid",
+   "description": "Minor hand laceration during form removal.",
+   "status": "open"
+  }
+ ]
+}

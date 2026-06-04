@@ -1,0 +1,69 @@
+{
+ "as_of": null,
+ "records": [
+  {
+   "driver": "M. Okafor",
+   "cdl_expires_in_days": 900,
+   "medical_cert_expires_in_days": 180,
+   "medical_cert_status": "current",
+   "hos_violations_30d": 0,
+   "safety_score": 97
+  },
+  {
+   "driver": "T. Delgado",
+   "cdl_expires_in_days": 420,
+   "medical_cert_expires_in_days": 45,
+   "medical_cert_status": "expiring_soon",
+   "hos_violations_30d": 0,
+   "safety_score": 95
+  },
+  {
+   "driver": "R. Boone",
+   "cdl_expires_in_days": 200,
+   "medical_cert_expires_in_days": -5,
+   "medical_cert_status": "expired",
+   "hos_violations_30d": 1,
+   "safety_score": 91
+  },
+  {
+   "driver": "C. Ashby",
+   "cdl_expires_in_days": 29,
+   "medical_cert_expires_in_days": 365,
+   "medical_cert_status": "current",
+   "hos_violations_30d": 0,
+   "safety_score": 82
+  },
+  {
+   "driver": "L. Tran",
+   "cdl_expires_in_days": 12,
+   "medical_cert_expires_in_days": -5,
+   "medical_cert_status": "expired",
+   "hos_violations_30d": 0,
+   "safety_score": 93
+  },
+  {
+   "driver": "D. McKee",
+   "cdl_expires_in_days": 75,
+   "medical_cert_expires_in_days": 45,
+   "medical_cert_status": "expiring_soon",
+   "hos_violations_30d": 1,
+   "safety_score": 91
+  },
+  {
+   "driver": "P. Sandoval",
+   "cdl_expires_in_days": 900,
+   "medical_cert_expires_in_days": 180,
+   "medical_cert_status": "current",
+   "hos_violations_30d": 0,
+   "safety_score": 94
+  },
+  {
+   "driver": "K. Ferris",
+   "cdl_expires_in_days": 200,
+   "medical_cert_expires_in_days": 45,
+   "medical_cert_status": "expiring_soon",
+   "hos_violations_30d": 1,
+   "safety_score": 73
+  }
+ ]
+}

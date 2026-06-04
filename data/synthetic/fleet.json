@@ -1,0 +1,181 @@
+{
+ "as_of": null,
+ "records": [
+  {
+   "asset_id": "EQ-D8T-01",
+   "type": "Dozer",
+   "model": "D8T",
+   "status": "on_job",
+   "job_id": "26-103",
+   "days_on_site": 4,
+   "engine_hours": 5106,
+   "next_service_hours": 214,
+   "last_telemetry_ping_minutes": 1500
+  },
+  {
+   "asset_id": "EQ-L120-02",
+   "type": "Loader",
+   "model": "L120",
+   "status": "needs_service",
+   "job_id": null,
+   "days_on_site": 0,
+   "engine_hours": 2229,
+   "next_service_hours": 56,
+   "last_telemetry_ping_minutes": 30
+  },
+  {
+   "asset_id": "EQ-8520-03",
+   "type": "Paver",
+   "model": "8520",
+   "status": "on_job",
+   "job_id": "26-100",
+   "days_on_site": 41,
+   "engine_hours": 9643,
+   "next_service_hours": 294,
+   "last_telemetry_ping_minutes": 5
+  },
+  {
+   "asset_id": "EQ-770G-04",
+   "type": "Grader",
+   "model": "770G",
+   "status": "needs_service",
+   "job_id": null,
+   "days_on_site": 0,
+   "engine_hours": 8232,
+   "next_service_hours": 0,
+   "last_telemetry_ping_minutes": 240
+  },
+  {
+   "asset_id": "EQ-BW211-05",
+   "type": "Roller",
+   "model": "BW211",
+   "status": "on_job",
+   "job_id": "26-113",
+   "days_on_site": 12,
+   "engine_hours": 2602,
+   "next_service_hours": 268,
+   "last_telemetry_ping_minutes": 11
+  },
+  {
+   "asset_id": "EQ-KX033-06",
+   "type": "Mini Ex",
+   "model": "KX033",
+   "status": "on_job",
+   "job_id": "26-100",
+   "days_on_site": 25,
+   "engine_hours": 8902,
+   "next_service_hours": 22,
+   "last_telemetry_ping_minutes": 1500
+  },
+  {
+   "asset_id": "EQ-S76-07",
+   "type": "Skid Steer",
+   "model": "S76",
+   "status": "on_job",
+   "job_id": "26-111",
+   "days_on_site": 17,
+   "engine_hours": 1466,
+   "next_service_hours": 182,
+   "last_telemetry_ping_minutes": 2
+  },
+  {
+   "asset_id": "EQ-WT4000-08",
+   "type": "Water Truck",
+   "model": "WT4000",
+   "status": "on_job",
+   "job_id": "26-103",
+   "days_on_site": 38,
+   "engine_hours": 6647,
+   "next_service_hours": 68,
+   "last_telemetry_ping_minutes": 2
+  },
+  {
+   "asset_id": "EQ-D8T-09",
+   "type": "Dozer",
+   "model": "D8T",
+   "status": "on_job",
+   "job_id": "26-110",
+   "days_on_site": 42,
+   "engine_hours": 4068,
+   "next_service_hours": 398,
+   "last_telemetry_ping_minutes": 1500
+  },
+  {
+   "asset_id": "EQ-L120-10",
+   "type": "Loader",
+   "model": "L120",
+   "status": "on_job",
+   "job_id": "26-115",
+   "days_on_site": 41,
+   "engine_hours": 4186,
+   "next_service_hours": 69,
+   "last_telemetry_ping_minutes": 2
+  },
+  {
+   "asset_id": "EQ-8520-11",
+   "type": "Paver",
+   "model": "8520",
+   "status": "needs_service",
+   "job_id": null,
+   "days_on_site": 0,
+   "engine_hours": 1805,
+   "next_service_hours": 150,
+   "last_telemetry_ping_minutes": 5
+  },
+  {
+   "asset_id": "EQ-770G-12",
+   "type": "Grader",
+   "model": "770G",
+   "status": "on_job",
+   "job_id": "26-106",
+   "days_on_site": 3,
+   "engine_hours": 6370,
+   "next_service_hours": 158,
+   "last_telemetry_ping_minutes": 240
+  },
+  {
+   "asset_id": "EQ-BW211-13",
+   "type": "Roller",
+   "model": "BW211",
+   "status": "on_job",
+   "job_id": "26-115",
+   "days_on_site": 17,
+   "engine_hours": 1799,
+   "next_service_hours": 385,
+   "last_telemetry_ping_minutes": 1500
+  },
+  {
+   "asset_id": "EQ-KX033-14",
+   "type": "Mini Ex",
+   "model": "KX033",
+   "status": "on_job",
+   "job_id": "26-111",
+   "days_on_site": 4,
+   "engine_hours": 6638,
+   "next_service_hours": 139,
+   "last_telemetry_ping_minutes": 2
+  },
+  {
+   "asset_id": "EQ-S76-15",
+   "type": "Skid Steer",
+   "model": "S76",
+   "status": "needs_service",
+   "job_id": null,
+   "days_on_site": 0,
+   "engine_hours": 7753,
+   "next_service_hours": 380,
+   "last_telemetry_ping_minutes": 30
+  },
+  {
+   "asset_id": "EQ-WT4000-16",
+   "type": "Water Truck",
+   "model": "WT4000",
+   "status": "needs_service",
+   "job_id": null,
+   "days_on_site": 0,
+   "engine_hours": 6754,
+   "next_service_hours": 95,
+   "last_telemetry_ping_minutes": 30
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "as_of": null,
+ "records": [
+  {
+   "invoice_id": "INV-26300",
+   "job_id": "26-111",
+   "customer": "Maplewood District",
+   "amount": 321832.44,
+   "issued_date": "2026-05-15",
+   "due_date": "2026-06-14",
+   "status": "paid",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26301",
+   "job_id": "26-108",
+   "customer": "Summit Ridge District",
+   "amount": 322526.14,
+   "issued_date": "2026-05-05",
+   "due_date": "2026-06-04",
+   "status": "open",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26302",
+   "job_id": "26-101",
+   "customer": "Riverside Turf District",
+   "amount": 115133.43,
+   "issued_date": "2026-05-30",
+   "due_date": "2026-06-29",
+   "status": "paid",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26303",
+   "job_id": "26-115",
+   "customer": "Lakeside District",
+   "amount": 158115.18,
+   "issued_date": "2026-04-16",
+   "due_date": "2026-05-16",
+   "status": "overdue",
+   "days_overdue": 19
+  },
+  {
+   "invoice_id": "INV-26304",
+   "job_id": "26-114",
+   "customer": "Bluffton HS District",
+   "amount": 157726.11,
+   "issued_date": "2026-04-16",
+   "due_date": "2026-05-16",
+   "status": "paid",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26305",
+   "job_id": "26-113",
+   "customer": "Cedar Park District",
+   "amount": 275101.25,
+   "issued_date": "2026-05-21",
+   "due_date": "2026-06-20",
+   "status": "open",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26306",
+   "job_id": "26-104",
+   "customer": "Jefferson HS District",
+   "amount": 162491.08,
+   "issued_date": "2026-05-15",
+   "due_date": "2026-06-14",
+   "status": "paid",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26307",
+   "job_id": "26-110",
+   "customer": "Pinecrest District",
+   "amount": 247983.87,
+   "issued_date": "2026-04-03",
+   "due_date": "2026-05-03",
+   "status": "paid",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26308",
+   "job_id": "26-102",
+   "customer": "Northwood Academy District",
+   "amount": 179087.47,
+   "issued_date": "2026-03-04",
+   "due_date": "2026-04-03",
+   "status": "overdue",
+   "days_overdue": 62
+  },
+  {
+   "invoice_id": "INV-26309",
+   "job_id": "26-107",
+   "customer": "Oak Valley District",
+   "amount": 119055.03,
+   "issued_date": "2026-05-23",
+   "due_date": "2026-06-22",
+   "status": "paid",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26310",
+   "job_id": "26-103",
+   "customer": "Central Middle District",
+   "amount": 277086.0,
+   "issued_date": "2026-05-14",
+   "due_date": "2026-06-13",
+   "status": "open",
+   "days_overdue": 0
+  },
+  {
+   "invoice_id": "INV-26311",
+   "job_id": "26-109",
+   "customer": "Harbor View District",
+   "amount": 193790.46,
+   "issued_date": "2026-03-27",
+   "due_date": "2026-04-26",
+   "status": "overdue",
+   "days_overdue": 39
+  }
+ ]
+}
