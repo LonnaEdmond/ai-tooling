@@ -1,11 +1,11 @@
-"""ai-tooling MCP server — 28 typed tool contracts over field-operations data.
+"""ai-tooling MCP server — 31 typed tool contracts over field-operations data.
 
 Six domains: jobs & visibility, labor & field, weather & risk, billing &
 collections, fleet & equipment, compliance & documentation.
 
 Run:  fastmcp run src/ai_tooling/server.py
 Mode: synthetic by default (bundled demo data, zero credentials).
-      Set AI_TOOLING_MODE=live and fill .env to point at real backends.
+      The public prototype simulates alerts and invoice exports.
 """
 from __future__ import annotations
 

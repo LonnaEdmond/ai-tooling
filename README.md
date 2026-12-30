@@ -1,24 +1,22 @@
-# ai-tooling
+# AI operations tooling with Python and FastMCP
 
-![CI](https://github.com/LonnaEdmond/ai-tooling/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/LonnaEdmond/ai-tooling/actions/workflows/ci.yml/badge.svg)](https://github.com/LonnaEdmond/ai-tooling/actions/workflows/ci.yml)
 
-An MCP server that gives AI assistants governed access to field-operations data — jobs, crews, billing, fleet, weather, and compliance — through **31 typed tool contracts**.
+[Try the interactive example](https://www.lonnaedmond.com/work/ai-tooling) · [Open the showcase](https://ai-tooling-green.vercel.app/) · [Lonna Edmond, PMP](https://www.lonnaedmond.com/)
 
-Built with Python + [FastMCP](https://github.com/jlowin/fastmcp). Runs out of the box on bundled synthetic data (no credentials needed), with a `live` mode that points the same contracts at real backends.
+A manager asks where a piece of equipment is. Before acting on the answer, they need to know when its location was last reported. I built this Model Context Protocol (MCP) prototype to make that evidence visible.
 
-**[Interactive showcase →](https://ai-tooling-green.vercel.app/)** · part of [lonnaedmond.com](https://lonnaedmond.com)
+The [FastMCP server](src/ai_tooling/server.py) exposes **31 typed tools** across six domains. The public prototype uses synthetic records. Of the 31 tools, 29 read or analyze data and two simulate an alert or an invoice export.
 
-## The design question
+## What each tool checks
 
-How does a model earn the right to act on real business data?
+1. **Input validation.** The tool checks the request. An unknown job ID returns a structured error with a recovery hint.
+2. **Data freshness.** Each read includes the dataset, its age and the configured freshness window. The response flags stale sources.
+3. **Audit history.** Every call writes a JSONL entry with its arguments, duration and outcome, including failed calls.
 
-The answer implemented here: every tool call passes through one chokepoint (`contracts.py`) that enforces three guarantees —
+The [contract wrapper](src/ai_tooling/contracts.py) applies these checks. The [data store](src/ai_tooling/datastore.py) tracks the age of each source.
 
-1. **Validated inputs.** FastMCP enforces typed signatures; domain checks reject bad values with errors that *teach* — an unknown job id returns the list of known ids, so the model can recover instead of dead-ending.
-2. **Source freshness on every response.** Each dataset read reports its age against a freshness window (default 5 minutes). If a source is stale, the response says so explicitly — because a model silently answering from old numbers is how trust dies.
-3. **Every call audit-logged.** Success or failure, one JSON line each: tool, arguments, duration, status, and the freshness of every source touched. The log answers "what did the model actually do?"
-
-A real response envelope (captured from this code):
+### Example response
 
 ```json
 {
@@ -32,7 +30,7 @@ A real response envelope (captured from this code):
 }
 ```
 
-And a failure — structured, logged, recoverable:
+### Example error
 
 ```json
 {
@@ -55,48 +53,32 @@ And a failure — structured, logged, recoverable:
 | Fleet & equipment | 5 | `flag_equipment_idle`, `get_maintenance_due` |
 | Compliance & documentation | 5 | `get_expiring_certifications`, `get_weekly_scorecard` |
 
-## Run it
+## Run the prototype
+
+Use Python 3.10 or newer in a virtual environment.
 
 ```bash
-git clone https://github.com/LonnaEdmond/ai-tooling && cd ai-tooling
-pip install -e ".[dev]"
+git clone https://github.com/LonnaEdmond/ai-tooling
+cd ai-tooling
+python -m pip install -e ".[dev]"
 fastmcp run src/ai_tooling/server.py
 ```
 
-That's it — synthetic mode is the default. Add it to Claude Desktop / any MCP client and ask: *"give me the daily briefing"* or *"which invoices are overdue?"*
+Connect an MCP client and try “Give me the daily briefing” or “Which invoices are overdue?” The bundled sample data requires no company credentials.
 
-Run the tests:
+### Check the behavior
 
 ```bash
-pytest
+python -m pytest -q
+ruff check src tests
 ```
 
-## Technical decisions
+The [tests](tests/test_contracts.py) cover response structure, validation, audit logs and billing calculations. [GitHub Actions](.github/workflows/ci.yml) runs lint and tests on pushes to main and on pull requests.
 
-**Synthetic-first, live-capable.** The server ships with a realistic synthetic dataset (16 jobs, 318 timesheet entries, invoices, fleet, compliance) so anyone can run all 31 tools with zero setup. `AI_TOOLING_MODE=live` plus `.env` credentials points the same contracts at real backends (Google Sheets, Samsara, OpenWeather, Apps Script). The contracts are the product; the data source is a configuration detail.
+## Implementation notes
 
-**Errors return, never raise.** A tool that throws an exception at an LLM produces a dead end. Every failure here returns `{ok: false, error, recovery_hint}` — and gets audit-logged with the same rigor as a success.
+The public server reads [synthetic datasets](data/synthetic). Timestamps age while the process runs, so a source can become stale during a session. Inspect the freshness fields when comparing two responses.
 
-**Freshness is data, not a promise.** In synthetic mode, dataset timestamps are set at load and age in real time — leave the server running past the window and you'll watch responses flip to `stale: true`. The behavior is observable, not claimed.
+The tools `send_field_alert` and `trigger_invoice_export` simulate their actions. The response identifies the simulation and the audit log records the request. No message or invoice leaves the demo.
 
-**Side-effect tools are honest about simulation.** `send_field_alert` and `trigger_invoice_export` mutate the world in live mode. In synthetic mode they return `"delivery": "simulated"` rather than pretending — a model relaying that to a user never overstates what happened.
-
-**A note on the data:** all names, jobs, dollar figures, and drivers in this repo are synthetic, generated by `data/` scripts with a fixed seed. The production deployment of this architecture runs against live company data and is private.
-
-## Project layout
-
-```
-src/ai_tooling/
-  server.py      # 31 tool definitions across six domains
-  contracts.py   # the chokepoint: validation + freshness + audit on every call
-  datastore.py   # data access with freshness tracking
-  audit.py       # per-call JSONL audit log
-data/synthetic/  # bundled demo datasets (fictional)
-tests/           # contract behavior tests
-```
-
-## Roadmap
-
-- Evaluation suite: golden test set, correctness checks, p50/p95 latency + token/cost telemetry (`EVALS.md`)
-- GitHub Actions CI
-- Live-mode adapters extracted behind a backend interface
+[Operations dashboard](https://www.lonnaedmond.com/work/operations-dashboard) · [AI engineering notes](https://github.com/LonnaEdmond/ai-engineering-lab)
