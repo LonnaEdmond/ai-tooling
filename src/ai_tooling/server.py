@@ -393,7 +393,7 @@ def get_unbilled_jobs() -> dict:
 def trigger_invoice_export(job_id: str) -> dict:
     """Fire the invoice-export pipeline for a job. Synthetic mode records the
     trigger in the audit log without exporting anything."""
-    job, f1 = _job_or_fail(job_id)
+    _job, f1 = _job_or_fail(job_id)
     return {
         "data": {"triggered": True, "job_id": job_id,
                  "delivery": "simulated (synthetic mode — no export executed)",

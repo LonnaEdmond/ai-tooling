@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from ai_tooling import server  # noqa: E402
-from ai_tooling.audit import LOG_FILE  # noqa: E402
+from ai_tooling import server
+from ai_tooling.audit import LOG_FILE
 
 
 def call(tool_name, **kwargs):
